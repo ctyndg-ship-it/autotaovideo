@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoAI | Nền tảng tạo Video AI Cao cấp</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </div>
+                <span class="logo-text">VideoAI</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="create-section">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>Tạo Video</span>
+                </a>
+                <a href="#" class="nav-item" data-section="queue-section">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"></path><path d="M12 18v4"></path><path d="M4.93 4.93l2.83 2.83"></path><path d="M16.24 16.24l2.83 2.83"></path><path d="M2 12h4"></path><path d="M18 12h4"></path><path d="M4.93 19.07l2.83-2.83"></path><path d="M16.24 7.76l2.83-2.83"></path></svg>
+                    <span>Hàng đợi Video</span>
+                </a>
+                <a href="#" class="nav-item" data-section="library-section">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17L12 22L22 17"></path><path d="M2 12L12 17L22 12"></path><path d="M12 2L2 7L12 12L22 7L12 2Z"></path></svg>
+                    <span>Thư viện</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Create Section -->
+            <section id="create-section" class="section active animate-in">
+                <header>
+                    <div class="header-top">
+                        <h1 class="page-title">Tạo Nội dung</h1>
+                    </div>
+                    <p class="page-subtitle">Biến ý tưởng của bạn thành những video điện ảnh chất lượng cao chỉ trong vài giây.</p>
+                </header>
+
+                <div class="glass-panel">
+                    <form id="create-video-form">
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="topic">Chủ đề / Ý tưởng</label>
+                                <input type="text" id="topic" placeholder="Mô tả nội dung bạn muốn tạo..." required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="duration">Độ dài Video</label>
+                                <select id="duration">
+                                    <option value="30s">30 Giây</option>
+                                    <option value="60s">60 Giây</option>
+                                    <option value="90s">90 Giây</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="language">Ngôn ngữ</label>
+                                <select id="language">
+                                    <option value="Tiếng Việt">Tiếng Việt</option>
+                                    <option value="English">Tiếng Anh</option>
+                                    <option value="Spanish">Tiếng Tây Ban Nha</option>
+                                    <option value="French">Tiếng Pháp</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="voice">Lựa chọn Giọng đọc</label>
+                                <select id="voice">
+                                    <option value="Nam Studio">Nam Studio</option>
+                                    <option value="Nữ Studio">Nữ Studio</option>
+                                    <option value="Người dẫn chuyện">Người dẫn chuyện chuyên nghiệp</option>
+                                    <option value="AI Tự nhiên">AI Tự nhiên</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="count">Số lượng Video</label>
+                                <input type="number" id="count" value="1" min="1" max="10">
+                            </div>
+                        </div>
+
+                        <div class="btn-group">
+                            <button type="submit" id="generate-single" class="btn btn-primary">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                Tạo Video
+                            </button>
+                            <button type="button" id="generate-batch" class="btn btn-secondary">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M12 12v9"></path><path d="m8 17 4 4 4-4"></path></svg>
+                                Tạo hàng loạt
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Queue Section -->
+            <section id="queue-section" class="section animate-in">
+                <header>
+                    <h1 class="page-title">Hàng đợi Video</h1>
+                    <p class="page-subtitle">Theo dõi tiến trình các tác vụ đang được xử lý.</p>
+                </header>
+
+                <div class="glass-panel">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Chủ đề</th>
+                                    <th>Trạng thái</th>
+                                    <th>Kịch bản</th>
+                                    <th>Giọng đọc</th>
+                                    <th>Tiến trình</th>
+                                    <th>Thời gian tạo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queue-body">
+                                <!-- Mocked via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Library Section -->
+            <section id="library-section" class="section animate-in">
+                <header>
+                    <h1 class="page-title">Thư viện</h1>
+                    <p class="page-subtitle">Tất cả video của bạn được lưu trữ tại đây để tải về.</p>
+                </header>
+
+                <div class="glass-panel">
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Mã Video</th>
+                                    <th>Chủ đề</th>
+                                    <th>Thời lượng</th>
+                                    <th>Tải về</th>
+                                    <th>Thời gian tạo</th>
+                                </tr>
+                            </thead>
+                            <tbody id="library-body">
+                                <!-- Mocked via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
